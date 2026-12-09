@@ -39,19 +39,6 @@ Esses comandos geram somente arquivos locais. O site publicado continua estátic
 
 O teste opcional `scripts/validar_interface_dashboard.py` requer Playwright, Edge e um servidor em `http://127.0.0.1:8768/` servindo `relatorio/`. Ele verifica páginas, mapas, recortes, filtros, exportação e apresentação em três larguras.
 
-## Deploy no Render (Static Site)
+## Publica??o na VM AWS da Concremat
 
-Este repo inclui `render.yaml` configurado para publicar `relatorio/` como site estático.
-No Render, basta conectar o repositório e criar o serviço.
-
-### Deploy via API / automação
-
-O Render expõe uma API pública (https://api.render.com/v1). Para automatizar a criação do Static Site, você pode usar o script em [tools/render-create-static-site.mjs](tools/render-create-static-site.mjs).
-
-Pré-requisito: criar um API key no Render e exportar em `RENDER_API_KEY`.
-
-```bash
-node tools/render-create-static-site.mjs --owner-name "<NOME_DO_WORKSPACE>"
-```
-
-O script cria um Static Site Git-backed apontando para este repositório e publica a pasta `relatorio/`.
+A rota p?blica ? https://56.125.163.194/sigma-apps/densidade-malha. O diret?rio publicado ? `relatorio/`. O deploy da VM usa o script `deploy/sync-static-apps.sh` do PLI Hub.
